@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صالون أحمد الحوراني | القويسمة</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* =========================================
+           1. إعدادات التصميم الأساسية (Theme)
+           ========================================= */
+        :root {
+            --gold: #D4AF37;       /* اللون الذهبي الأساسي */
+            --gold-light: #f3e5ab; /* ذهبي فاتح للنصوص */
+            --black: #0f0f0f;      /* الخلفية السوداء */
+            --dark-gray: #1f1f1f;  /* لون الكروت */
+            --text-gray: #cccccc;  /* لون النصوص الثانوية */
+            --white: #ffffff;      /* الأبيض */
+        }
+        
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Tajawal', sans-serif; scroll-behavior: smooth; }
+        
+        body { background-color: var(--black); color: var(--white); overflow-x: hidden; padding-bottom: 80px; }
+
+        /* =========================================
+           2. الهيدر والشعار (Header & Logo)
+           ========================================= */
+        header {
+            background-color: rgba(31, 31, 31, 0.98);
+            padding: 15px 10px;
+            text-align: center;
+            border-bottom: 3px solid var(--gold);
+            position: sticky; top: 0; z-index: 1000;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.7);
+        }
+
+        .logo-container {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .logo-img {
+            width: 130px;
+            height: 130px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid var(--gold);
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.3); /* توهج ذهبي */
+            background-color: var(--black);
+            transition: transform 0.4s ease;
+        }
+        
+        .logo-img:hover { transform: scale(1.05) rotate(2deg); border-color: #fff; }
+
+        .logo h1 { 
+            color: var(--gold); font-size: 1.6rem; font-weight: 900; 
+            margin: 5px 0; letter-spacing: 1px; text-shadow: 2px 2px 4px #000; 
+        }
+        .logo p { font-size: 0.9rem; color: var(--text-gray); font-weight: bold; margin-top: 5px;}
+
+        /* =========================================
+           3. الواجهة الرئيسية (Hero Section)
+           ========================================= */
+        .hero {
+            height: 60vh;
+            /* صورة خلفية عالية الجودة */
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.9)), url('https://images.unsplash.com/photo-1585747860715-2ba37e788b70?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex; flex-direction: column; justify-content: center; align-items: center; 
+            text-align: center; padding: 20px;
+            border-bottom: 1px solid var(--gold);
+        }
+
+        .hero h2 { font-size: 2.5rem; color: var(--white); margin-bottom: 15px; text-shadow: 0 4px 8px rgba(0,0,0,0.9); }
+        
+        .btn-main {
+            background: linear-gradient(45deg, var(--gold), #b8860b);
+            color: var(--black);
+            padding: 15px 40px;
+            text-decoration: none; font-weight: 900; font-size: 1.2rem;
+            border-radius: 50px; margin-top: 25px;
+            border: 2px solid var(--gold-light);
+            display: inline-block;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.6);
+            transition: all 0.3s ease;
+        }
+        .btn-main:hover { transform: scale(1.1); color: var(--white); background: transparent; border-color: var(--gold); }
+        
+        /* =========================================
+           4. تنسيق الأقسام والكروت (Grid & Cards)
+           ========================================= */
+        section { padding: 60px 15px; max-width: 1200px; margin: 0 auto; }
+        
+        .section-title { text-align: center; margin-bottom: 50px; }
+        .section-title h2 { 
+            color: var(--gold); font-size: 1.9rem; 
+            border-bottom: 3px solid var(--gold); padding-bottom: 15px; 
+            display: inline-block; text-shadow: 1px 1px 2px #000;
+        }
+
+        .grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); 
+            gap: 25px; 
+        }
+
+        .card {
+            background: var(--dark-gray); border-radius: 20px; overflow: hidden;
+            border: 1px solid #333; transition: all 0.3s ease; display: flex; flex-direction: column;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+        }
+        .card:hover { transform: translateY(-10px); border-color: var(--gold); box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2); }
+
+        .card-img-container { height: 220px; overflow: hidden; position: relative; }
+        .card-img-container img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .card:hover img { transform: scale(1.1); }
+
+        .card-body { padding: 20px; flex-grow: 1; display: flex; flex-direction: column; text-align: right; }
+        .card-title { font-size: 1.2rem; color: var(--gold-light); margin-bottom: 10px; font-weight: bold; }
+        .card-desc { font-size: 0.9rem; color: #bbb; margin-bottom: 15px; flex-grow: 1; line-height: 1.6; }
+        .price-tag { font-size: 1.4rem; color: var(--gold); font-weight: bold; display: block; margin-bottom: 15px; }
+
+        /* زر الحجز داخل الكرت */
+        .btn-book {
+            width: 100%; padding: 12px; background: transparent;
+            border: 1px solid var(--gold); color: var(--gold);
+            border-radius: 12px; text-decoration: none; text-align: center;
+            font-weight: bold; transition: 0.3s; display: block;
+        }
+        .btn-book:hover { background: var(--gold); color: var(--black); }
+
+        /* =========================================
+           5. قسم العطور (Special Section)
+           ========================================= */
+        .perfume-list { 
+            background: linear-gradient(145deg, #1a1a1a, #111); 
+            padding: 30px; border-radius: 20px; border: 1px solid var(--gold); 
+            margin-top: 40px; text-align: center; 
+        }
+        .perfume-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 25px; }
+        .tag { 
+            background: #252525; color: #fff; padding: 10px 20px; 
+            border-radius: 50px; font-size: 0.95rem; border: 1px solid #444; 
+            transition: 0.3s; cursor: default;
+        }
+        .tag:hover { border-color: var(--gold); color: var(--gold); transform: scale(1.05); }
+
+        /* =========================================
+           6. تواصل معنا والموقع (Contact)
+           ========================================= */
+        .contact-box { 
+            text-align: center; background: var(--dark-gray); 
+            padding: 40px 20px; border-radius: 20px; border: 1px solid var(--gold); 
+        }
+        .contact-link { color: var(--gold); text-decoration: none; font-weight: bold; font-size: 1.4rem; transition: 0.3s; }
+        .contact-link:hover { color: #fff; }
+
+        .map-btn {
+            background: #fff; color: #000; padding: 15px 35px;
+            border-radius: 50px; text-decoration: none; display: inline-block;
+            margin-top: 30px; font-weight: bold; box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            transition: 0.3s; border: 2px solid #fff;
+        }
+        .map-btn:hover { background: var(--gold); border-color: var(--gold); transform: scale(1.05); }
+
+        /* =========================================
+           7. القائمة السفلية (Bottom Navigation)
+           ========================================= */
+        .bottom-nav {
+            position: fixed; bottom: 0; width: 100%;
+            background: rgba(15, 15, 15, 0.98);
+            display: flex; justify-content: space-around;
+            padding: 15px 0; border-top: 2px solid var(--gold);
+            z-index: 2000; backdrop-filter: blur(10px);
+        }
+        .nav-item { color: #888; text-decoration: none; font-size: 0.8rem; text-align: center; transition: 0.3s; }
+        .nav-item i { font-size: 1.4rem; margin-bottom: 5px; display: block; }
+        .nav-item.active, .nav-item:hover { color: var(--gold); transform: translateY(-5px); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <div class="logo-container">
+                <img src="logo.jpg" alt="شعار صالون أحمد الحوراني" class="logo-img" onerror="this.src='https://via.placeholder.com/150x150/000000/D4AF37?text=LOGO'">
+            </div>
+            <h1>⚜️ صالون أحمد الحوراني ⚜️</h1>
+            <p>للفخامة عنوان | القويسمة</p>
+        </div>
+    </header>
+
+    <div class="hero">
+        <h2>مظهرك.. سر ثقتك</h2>
+        <p style="font-size: 1.1rem; margin-bottom: 25px; color: var(--text-gray); max-width: 600px; line-height: 1.6;">
+            أحدث القصات العصرية، عناية متكاملة بالبشرة والشعر، وخدمة منازل VIP لكبار السن والأطفال
+        </p>
+        <a href="https://wa.me/962798518002?text=مرحباً، أريد حجز موعد" class="btn-main">
+            <i class="fab fa-whatsapp"></i> احجز موعدك الآن
+        </a>
+    </div>
+
+    <section id="services">
+        <div class="section-title"><h2>✂️ خدمات الحلاقة والمنازل</h2></div>
+        <div class="grid" id="services-grid"></div>
+        
+        <div class="section-title" style="margin-top: 80px;"><h2>👑 خدمات VIP والعناية الخاصة</h2></div>
+        <div class="grid" id="vip-grid"></div>
+    </section>
+
+    <section id="products">
+        <div class="section-title"><h2>🧴 منتجات العناية (للبيع)</h2></div>
+        <div class="grid" id="products-grid"></div>
+    </section>
+
+    <section id="perfumes">
+        <div class="section-title"><h2>💎 بار العطور والزيوت</h2></div>
+        <div class="grid" id="perfume-sizes-grid"></div>
+        <div class="perfume-list">
+            <h3 style="color:var(--gold); margin-bottom: 15px;">✨ تشكيلة الروائح العالمية (ثبات 24 ساعة)</h3>
+            <div class="perfume-tags" id="perfume-names-list"></div>
+        </div>
+    </section>
+
+    <section id="location" style="margin-bottom: 80px;">
+        <div class="section-title"><h2>📍 موقعنا وتواصل معنا</h2></div>
+        <div class="contact-box">
+            <p style="font-size: 1.3rem; margin-bottom: 15px; color: var(--white);">
+                <i class="fas fa-phone"></i> اضغط للاتصال: 
+                <br><br>
+                <a href="tel:0798518002" class="contact-link">0798518002</a>
+            </p>
+            <br>
+            <p style="font-size: 1.1rem; color: #ccc;">
+                <i class="fas fa-map-marker-alt"></i> عمان - القويسمة - شارع النوري الحديد
+            </p>
+            
+            <a href="https://www.google.com/maps/search/?api=1&query=صالون+أحمد+الحوراني+القويسمة" target="_blank" class="map-btn">
+                📍 اضغط هنا لفتح موقع الصالون (Google Maps)
+            </a>
+        </div>
+    </section>
+
+    <div class="bottom-nav">
+        <a href="#services" class="nav-item"><i class="fas fa-cut"></i>الحلاقة</a>
+        <a href="#products" class="nav-item"><i class="fas fa-pump-soap"></i>المنتجات</a>
+        <a href="#perfumes" class="nav-item"><i class="fas fa-spray-can"></i>العطور</a>
+        <a href="#location" class="nav-item"><i class="fas fa-map-marked-alt"></i>الموقع</a>
+    </div>
+
+    <script>
+        const phone = "962798518002";
+
+        // ================= البيانات =================
+
+        // 1. بيانات الحلاقة
+        const servicesData = [
+            { name: "🏠 خدمة منازل (كبار السن، رجال، أطفال)", price: "20.00", desc: "نصلك أينما كنت مع كامل التجهيزات والتعقيم", img: "https://images.unsplash.com/photo-1634480496821-4d081f9f2526?w=500" },
+            { name: "قص شعر + لحية + سشوار", price: "6.00", img: "https://images.unsplash.com/photo-1503951914875-452162b7f304?w=500" },
+            { name: "قص شعر رجالي فقط", price: "4.00", img: "https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=500" },
+            { name: "قص لحية + تدريج", price: "3.00", img: "https://images.unsplash.com/photo-1622287162716-f311baa31296?w=500" },
+            { name: "قص شعر أطفال", price: "3.00", img: "https://images.unsplash.com/photo-1599351431202-0e0b007116c4?w=500" },
+            { name: "صبغة شعر (أسود/بني)", price: "3.00", img: "https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=500" },
+            { name: "صبغة لحية", price: "1.00", img: "https://images.unsplash.com/photo-1595152772835-219674b2a8a6?w=500" },
+            { name: "سشوار شعر قصير", price: "2.00", img: "https://images.unsplash.com/photo-1560869713-7d0a29430803?w=500" },
+            { name: "سشوار شعر طويل", price: "3.00", img: "https://images.unsplash.com/photo-1562322140-8baeececf3df?w=500" },
+            { name: "تمليس شعر", price: "1.00", img: "https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=500" }
+        ];
+
+        // 2. بيانات VIP
+        const vipData = [
+            { name: "⭐️ بكج VIP الملكي", desc: "قص شعر ولحية + سشوار + تنظيف بشرة بخار + حمام زيت", price: "15.00", img: "https://images.unsplash.com/photo-1560066984-138dadb4c035?w=500" },
+            { name: "تنظيف بشرة بخار + حمام زيت", desc: "انتعاش فوري للبشرة وتغذية عميقة للشعر", price: "5.00", img: "https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=500" },
+            { name: "بروتين للشعر", desc: "معالجة كاملة وفرد للشعر", price: "25.00", img: "https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=500" },
+            { name: "كرياتين للشعر", desc: "تنعيم ومعالجة للشعر التالف", price: "18.00", img: "https://images.unsplash.com/photo-1522337660859-02fbefca4702?w=500" },
+            { name: "مادة التيتانيوم", desc: "بديل بروتين، فرد 70-80% وترطيب قوي", price: "6.00", img: "https://images.unsplash.com/photo-1562322140-8baeececf3df?w=500" }
+        ];
+
+        // 3. بيانات المنتجات
+        const productsData = [
+            { name: "زيت ROOT (كبير)", desc: "يكثف الشعر واللحية ويغطي الفراغات، نتيجة من أول علبة", price: "5.00", img: "https://images.unsplash.com/photo-1608248597279-f99d160bfbc8?w=500" },
+            { name: "زيت ROOT (صغير)", desc: "نفس الفعالية بحجم توفيري", price: "3.00", img: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=500" },
+            { name: "شامبو إيطالي 1000 مل", desc: "جودة عالية للاستخدام اليومي", price: "4.00", img: "https://images.unsplash.com/photo-1631729371254-42c2892f0e6e?w=500" },
+            { name: "بلسم إيطالي 1000 مل", desc: "ترطيب ونعومة فائقة", price: "4.00", img: "https://images.unsplash.com/photo-1629198688000-71f23e745b6e?w=500" },
+            { name: "حمام زيت 1000 مل", desc: "تغذية عميقة للشعر", price: "4.00", img: "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=500" },
+            { name: "كولونيا رجالي X5", desc: "رائحة منعشة بعد الحلاقة", price: "2.00", img: "https://images.unsplash.com/photo-1595152452543-e5cca283f588?w=500" },
+            { name: "جل كريم تشوك", desc: "تثبيت قوي ومظهر طبيعي", price: "2.00", img: "https://images.unsplash.com/photo-1626285861696-9f0bf5a49c6d?w=500" },
+            { name: "جل Off Sight", desc: "تثبيت اقتصادي جيد", price: "1.00", img: "https://images.unsplash.com/photo-1556228841-a3c529fb8266?w=500" },
+            { name: "كريم باريس (كبير)", desc: "لتصفيف الشعر", price: "5.00", img: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=500" },
+            { name: "كريم باريس (صغير)", desc: "لتصفيف الشعر", price: "3.00", img: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=500" },
+            { name: "فوم للكيرلي", desc: "لإبراز تجعيدات الشعر", price: "8.00", img: "https://images.unsplash.com/photo-1631730359585-38a4935cbec4?w=500" },
+            { name: "كريم أفتر شيف", desc: "ترطيب وتعقيم للبشرة بعد الحلاقة", price: "2.00", img: "https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?w=500" },
+            { name: "واكس سبايدر تشوك", desc: "تثبيت عنكبوتي قوي", price: "2.00", img: "https://images.unsplash.com/photo-1601055903647-87e16f36dfd4?w=500" },
+            { name: "واكس سبايدر بانديدو", desc: "جودة عالية وثبات", price: "4.00", img: "https://images.unsplash.com/photo-1626285861696-9f0bf5a49c6d?w=500" },
+            { name: "سبراي مثبت Black", desc: "تثبيت عالي جداً", price: "5.00", img: "https://images.unsplash.com/photo-1629198762514-c5a4918d0981?w=500" },
+            { name: "سبراي مثبت Elegance", desc: "تثبيت مع لمعة", price: "4.00", img: "https://images.unsplash.com/photo-1629198762514-c5a4918d0981?w=500" },
+            { name: "ماكينة VGR", desc: "للمناطق الحساسة - قوية وآمنة", price: "10.00", img: "https://images.unsplash.com/photo-1594953335541-b844f2d3989c?w=500" },
+            { name: "فرشاة سشوار (كبيرة)", desc: "احترافية", price: "6.00", img: "https://images.unsplash.com/photo-1560869713-7d0a29430803?w=500" },
+            { name: "فرشاة سشوار (وسط)", desc: "للاستخدام اليومي", price: "4.00", img: "https://images.unsplash.com/photo-1560869713-7d0a29430803?w=500" },
+            { name: "فرشاة سشوار (صغيرة)", desc: "للشعر القصير", price: "2.00", img: "https://images.unsplash.com/photo-1560869713-7d0a29430803?w=500" },
+            { name: "مزيل عرق Nivea", desc: "رول - حماية طويلة", price: "2.00", img: "https://images.unsplash.com/photo-1629198789314-118833924194?w=500" },
+            { name: "معطر جسم FOOG", desc: "مزيل عرق وعطر فواح", price: "3.00", img: "https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?w=500" }
+        ];
+
+        // 4. أحجام العطور
+        const perfumeSizes = [
+            { name: "رول زيتي (10 مل)", price: "1.00", img: "https://images.unsplash.com/photo-1594035910387-fea477942698?w=500" },
+            { name: "بخاخ (15 مل)", price: "1.00", img: "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=500" },
+            { name: "بخاخ (50 مل)", price: "3.00", img: "https://images.unsplash.com/photo-1541643600914-78b084683601?w=500" },
+            { name: "بخاخ (100 مل)", price: "5.00", img: "https://images.unsplash.com/photo-1523293182086-7651a899d37f?w=500" },
+            { name: "علبة فخمة (110 مل)", price: "6.00", img: "https://images.unsplash.com/photo-1563170351-be82bc888aa4?w=500" }
+        ];
+
+        // 5. أسماء العطور
+        const perfumeNames = [
+            "سكلبشر", "لاكوست وايت", "أنا الأبيض", "يارا", "سوفاج", "الوسام", 
+            "212 هوريرا", "212 VIP", "برادا بارادوكس", "هاوس", "سكسي فور مان", 
+            "مون باريس", "وصال", "ألترا ميل", "غبار الذهب", "غبار الفضة", 
+            "خمرة", "سلفر سنت", "كول ووتر", "بلو شانيل", "أيرون مان", 
+            "فانيلا", "فانتاستيك", "ون مليون", "بلو سنت", "براو", "ليل ملكي"
+        ];
+
+        // ================= دوال التشغيل =================
+
+        function renderGrid(data, containerId, type) {
+            const container = document.getElementById(containerId);
+            // استخدام map لبناء العناصر بسرعة وكفاءة عالية
+            const cardsHTML = data.map(item => {
+                let msg = "";
+                if (type === 'service') msg = `مرحباً، أريد حجز موعد لـ: ${item.name}`;
+                else if (type === 'product') msg = `مرحباً، أريد شراء منتج: ${item.name}`;
+                else if (type === 'perfume') msg = `مرحباً، أريد عطر بحجم: ${item.name}`;
+
+                return `
+                    <div class="card">
+                        <div class="card-img-container">
+                            <img src="${item.img}" alt="${item.name}" loading="lazy">
+                        </div>
+                        <div class="card-body">
+                            <h3 class="card-title">${item.name}</h3>
+                            ${item.desc ? `<p class="card-desc">${item.desc}</p>` : ''}
+                            <span class="price-tag">${item.price} دينار</span>
+                            <a href="https://wa.me/${phone}?text=${encodeURIComponent(msg)}" target="_blank" class="btn-book">
+                                ${type === 'service' ? '📅 حجز موعد' : '🛒 اطلب واتساب'}
+                            </a>
+                        </div>
+                    </div>`;
+            }).join('');
+            
+            container.innerHTML = cardsHTML;
+        }
+
+        // تشغيل الموقع
+        renderGrid(servicesData, 'services-grid', 'service');
+        renderGrid(vipData, 'vip-grid', 'service');
+        renderGrid(productsData, 'products-grid', 'product');
+        renderGrid(perfumeSizes, 'perfume-sizes-grid', 'perfume');
+
+        // عرض أسماء العطور
+        document.getElementById('perfume-names-list').innerHTML = 
+            perfumeNames.map(name => `<span class="tag">${name}</span>`).join('');
+
+        // تفعيل القائمة السفلية عند التمرير (Scroll Spy)
+        const sections = document.querySelectorAll('section');
+        const navItems = document.querySelectorAll('.nav-item');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop - sectionHeight / 3) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('href').includes(current)) {
+                    item.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
